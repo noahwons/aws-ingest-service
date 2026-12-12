@@ -7,3 +7,6 @@ __pycache__
 # CDK asset staging directory
 .cdk.staging
 cdk.out
+
+# Local copy of the API URL for trying the page on your machine (cdk deploy generates the real one)
+frontend/config.json
