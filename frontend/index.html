@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event ingest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Event ingest</h1>
+    <p class="lead">Send an event to the API. It's checked by a Lambda function and saved in DynamoDB.</p>
+
+    <section class="card">
+      <h2>Send an event</h2>
+      <form id="event-form">
+        <label>Source
+          <input id="source" name="source" required maxlength="64"
+                 pattern="[A-Za-z0-9_.\-]{1,64}" value="sensor-1"
+                 title="1-64 letters, digits, '-', '_' or '.'">
+        </label>
+        <label>Type
+          <input id="type" name="type" required maxlength="64" value="temperature">
+        </label>
+        <label>Data <span class="hint">(a JSON object, optional)</span>
+          <textarea id="data" name="data" rows="4" spellcheck="false">{"celsius": 21.5}</textarea>
+        </label>
+        <button type="submit" id="submit">Send</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Recent events for <span id="list-source">sensor-1</span></h2>
+        <button type="button" id="refresh" class="secondary">Refresh</button>
+      </div>
+      <table>
+        <thead><tr><th>Received (UTC)</th><th>Type</th><th>Data</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+      <p id="empty" class="hint" hidden>No events for this source yet.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
